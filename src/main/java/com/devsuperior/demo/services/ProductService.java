@@ -1,8 +1,6 @@
 package com.devsuperior.demo.services;
 
 import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,8 +11,11 @@ import com.devsuperior.demo.repositories.ProductRepository;
 @Service
 public class ProductService {
 
-	@Autowired
-	private ProductRepository productRepository;
+	private final ProductRepository productRepository;
+
+	ProductService(ProductRepository productRepository) {
+		this.productRepository = productRepository;
+	}
 	
 	@Transactional(readOnly = true)
 	public ProductDTO findById(Long id) {
